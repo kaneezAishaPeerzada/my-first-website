@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff8fb8;
+  --pink-deep: #f0609a;
+  --pink-soft: #ffe3ee;
+  --lilac: #cdb4f6;
+  --lilac-soft: #f1e8ff;
+  --peach: #ffd6c2;
+  --cream: #fff8fb;
+  --ink: #5a3a52;
+  --shadow: 0 8px 22px rgba(240, 96, 154, .18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Quicksand', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 20px 20px, #ffd3e4 2px, transparent 3px),
+    radial-gradient(circle at 50px 55px, #e6d6fb 2px, transparent 3px);
+  background-size: 70px 70px;
+  line-height: 1.7;
+}
+
+.container { width: 90%; max-width: 960px; margin: 0 auto; }
+
+/* ---------- header ---------- */
+header {
+  background: linear-gradient(90deg, var(--pink), var(--lilac));
+  padding: 14px 0;
+  border-bottom: 4px dotted #fff;
+  box-shadow: var(--shadow);
+  position: sticky; top: 0; z-index: 10;
+}
+header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.logo { font-family: 'Pacifico', cursive; font-size: 26px; color: #fff; text-shadow: 2px 2px 0 rgba(240, 96, 154, .45); }
+.logo::before { content: "🎀 "; }
+nav a {
+  color: #fff; text-decoration: none; font-weight: 700;
+  margin-left: 10px; padding: 6px 16px; border-radius: 999px;
+  transition: all .25s;
+}
+nav a:hover, nav a.active { background: #fff; color: var(--pink-deep); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #ffc2d9 0%, #e9d5ff 100%);
+  text-align: center; padding: 80px 20px 90px;
+  border-radius: 0 0 50% 50% / 0 0 40px 40px;
+}
+.hero::before { content: "✨ 🌸 💖 ✨ 🦋 🌷"; position: absolute; top: 14px; left: 0; right: 0; letter-spacing: 18px; font-size: 22px; opacity: .8; }
+.hero::after  { content: "🧸 ☁️ 🍓 ☁️ 🧸"; position: absolute; bottom: 14px; left: 0; right: 0; letter-spacing: 22px; font-size: 22px; opacity: .8; }
+.hero h1 { font-family: 'Pacifico', cursive; font-weight: 400; font-size: 42px; color: #fff; text-shadow: 3px 3px 0 var(--pink-deep); margin-bottom: 14px; }
+.hero p { font-size: 18px; font-weight: 500; max-width: 640px; margin: 0 auto 24px; color: var(--ink); }
+
+.btn {
+  display: inline-block; background: linear-gradient(135deg, var(--pink-deep), var(--pink));
+  color: #fff; padding: 12px 30px; border-radius: 999px; text-decoration: none;
+  font-weight: 700; border: 0; cursor: pointer; font-size: 16px; font-family: inherit;
+  box-shadow: 0 6px 0 #d34a83, 0 10px 18px rgba(240, 96, 154, .3);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(3px); box-shadow: 0 3px 0 #d34a83, 0 6px 12px rgba(240, 96, 154, .3); }
+
+/* ---------- content ---------- */
+main { padding: 45px 0; }
+h2 { color: var(--pink-deep); margin-bottom: 16px; font-size: 28px; }
+h2::after { content: " 💕"; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 20px; }
+.card {
+  background: #fff; padding: 26px; border-radius: 28px;
+  border: 3px dashed var(--pink); box-shadow: var(--shadow);
+  text-align: center; transition: transform .3s;
+}
+.card:nth-child(2) { border-color: var(--lilac); }
+.card:nth-child(3) { border-color: #ffb9a0; }
+.card:hover { transform: translateY(-8px) rotate(-1.5deg); }
+.card h3 { color: var(--pink-deep); margin-bottom: 8px; font-size: 22px; }
+.card:nth-child(1) h3::before { content: "🌸 "; }
+.card:nth-child(2) h3::before { content: "🎨 "; }
+.card:nth-child(3) h3::before { content: "🚀 "; }
+
+.panel {
+  background: #fff; padding: 28px; border-radius: 28px;
+  border: 3px solid var(--pink-soft); box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.panel ul { list-style: none; margin-left: 0; }
+.panel li { padding: 8px 0 8px 34px; position: relative; border-bottom: 1px dotted var(--pink); }
+.panel li:last-child { border-bottom: 0; }
+.panel li::before { content: "💗"; position: absolute; left: 0; }
+
+/* ---------- form ---------- */
+form label { display: block; margin: 16px 0 6px; font-weight: 700; color: var(--pink-deep); }
+form input, form textarea {
+  width: 100%; padding: 12px 16px; border: 2px solid var(--pink); border-radius: 18px;
+  font-size: 15px; font-family: inherit; background: var(--pink-soft); color: var(--ink); outline: none;
+  transition: all .2s;
+}
+form input:focus, form textarea:focus { background: #fff; border-color: var(--lilac); box-shadow: 0 0 0 4px var(--lilac-soft); }
+#thanks { display: none; margin-top: 18px; padding: 14px 18px; background: var(--lilac-soft); color: #6b46b5; border: 2px dashed var(--lilac); border-radius: 18px; font-weight: 700; }
+
+/* ---------- footer ---------- */
+footer {
+  background: linear-gradient(90deg, var(--lilac), var(--pink));
+  color: #fff; text-align: center; padding: 20px 0; font-size: 14px; font-weight: 600;
+  border-top: 4px dotted #fff; border-radius: 40px 40px 0 0;
+}
+
+@media (max-width: 600px) {
+  nav a { margin: 0 4px 0 0; padding: 5px 12px; }
+  .hero h1 { font-size: 30px; }
+  .hero::before, .hero::after { letter-spacing: 8px; font-size: 18px; }
+}
