@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | My First Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">My First Website</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <h2>Contact Us</h2>
+        <div class="panel">
+            <p>Department of Computer Systems Engineering, MUET Jamshoro, Sindh, Pakistan.</p>
+            <form id="contactForm">
+                <label for="name">Name</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" rows="5" required></textarea>
+
+                <br><br>
+                <button type="submit" class="btn">Send Message 💌</button>
+            </form>
+            <div id="thanks">Thank you! Your message has been received 💖</div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // static demo: shows a thank-you message (no server is needed)
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("thanks").style.display = "block";
+        this.reset();
+    });
+</script>
+<footer>
+    <div class="container">&copy; 2026 My First Website 🌷 | Web Engineering Practical 14 | Hosted on Vercel 🎀</div>
+</footer>
+
+</body>
+</html>
